@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Israel Osunkoya — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --surface2: #1e1e1e;
+      --gold: #e4a520;
+      --gold-dim: #9a6e14;
+      --green: #2a6b45;
+      --text: #f0ece4;
+      --muted: #7a7570;
+      --border: #2a2a2a;
+      --radius: 4px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 4rem;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-decoration: none;
+      text-shadow: 0 0 20px rgba(228,165,32,0.4);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 80px;
+    }
+    .hero-left {}
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 1.5rem;
+      border-radius: var(--radius);
+    }
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 7.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 440px;
+      margin-top: 1.5rem;
+      line-height: 1.9;
+    }
+    .hero-ctas { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: #0d0d0d;
+      padding: 0.75rem 1.8rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      padding: 0.75rem 1.8rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-right { display: flex; flex-direction: column; gap: 1rem; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.3rem 1.6rem;
+      display: flex; align-items: center; gap: 1.2rem;
+    }
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    .hero-bg-text {
+      position: absolute;
+      bottom: -2rem; right: -1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18vw;
+      color: rgba(228,165,32,0.03);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 4rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin-bottom: 3rem;
+    }
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 0 0 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-body p { color: var(--muted); font-size: 1rem; line-height: 1.9; margin-bottom: 1.2rem; }
+    .about-body p strong { color: var(--text); font-weight: 500; }
+    .about-sidebar {}
+    .about-detail {
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .about-detail:first-child { border-top: 1px solid var(--border); }
+    .about-detail-label { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .about-detail-value { font-size: 0.92rem; color: var(--text); font-weight: 500; }
+    .interests { margin-top: 2rem; }
+    .interests-title { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+    }
+
+    /* ── PHILOSOPHY ── */
+    #philosophy { background: var(--bg); }
+    .philosophy-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.6;
+      font-style: italic;
+      color: var(--text);
+      border-left: 3px solid var(--gold);
+      padding-left: 2.5rem;
+      max-width: 800px;
+    }
+    .philosophy-body {
+      margin-top: 2.5rem;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+    .philosophy-body p + p { margin-top: 1.2rem; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .skill-group {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+    .skill-group-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .skill-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-list li {
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+    }
+
+    /* ── RESUME ── */
+    #resume { background: var(--bg); }
+    .resume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .resume-col-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+    .resume-entry { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .resume-entry:last-child { border-bottom: none; }
+    .entry-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.4rem; }
+    .entry-title { font-weight: 500; font-size: 0.97rem; color: var(--text); }
+    .entry-date { font-size: 0.88rem; color: var(--gold); white-space: nowrap; }
+    .entry-sub { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.7rem; }
+    .entry-bullets { list-style: none; }
+    .entry-bullets li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0.2rem 0 0.2rem 1rem;
+      position: relative;
+    }
+    .entry-bullets li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--gold-dim);
+    }
+    .resume-download-bar {
+      margin-top: 3rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .resume-download-bar p { font-size: 0.9rem; color: var(--muted); }
+
+    /* ── COVER LETTER ── */
+    #coverletter { background: var(--surface); }
+    .cl-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3rem;
+      max-width: 800px;
+    }
+    .cl-header { margin-bottom: 2rem; }
+    .cl-sender-name { font-weight: 600; font-size: 1.1rem; }
+    .cl-sender-info { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+    .cl-date { font-size: 0.85rem; color: var(--muted); margin-top: 1.2rem; }
+    .cl-recipient { margin-top: 1.5rem; font-size: 0.9rem; line-height: 1.6; }
+    .cl-recipient strong { color: var(--text); font-weight: 500; display: block; }
+    .cl-body { margin-top: 1.5rem; font-size: 0.93rem; color: var(--muted); line-height: 1.9; }
+    .cl-body p + p { margin-top: 1rem; }
+    .cl-sign { margin-top: 1.5rem; font-size: 0.9rem; }
+    .cl-note {
+      margin-top: 2rem;
+      font-size: 0.78rem;
+      color: var(--gold-dim);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      font-style: italic;
+    }
+
+    /* ── CREDENTIALS ── */
+    #credentials { background: var(--bg); }
+    .credential-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 2.5rem;
+      display: flex; gap: 2rem; align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .cred-icon {
+      width: 52px; height: 52px;
+      background: var(--gold);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .cred-title { font-weight: 500; font-size: 1rem; color: var(--text); }
+    .cred-sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+    .cred-badges { display: flex; gap: 0.6rem; margin-top: 0.8rem; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      background: rgba(228,165,32,0.12);
+      color: var(--gold);
+      border: 1px solid rgba(228,165,32,0.25);
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--surface); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      transition: border-color 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card:hover { border-color: var(--gold-dim); }
+    .project-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(228,165,32,0.06);
+      position: absolute; top: 0.5rem; right: 1rem;
+      line-height: 1;
+    }
+    .project-tag-row { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .project-lang {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      background: var(--surface2);
+      color: var(--muted);
+    }
+    .project-title { font-weight: 600; font-size: 1rem; color: var(--text); margin-bottom: 0.7rem; }
+    .project-desc { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+    .project-highlights { margin-top: 1rem; list-style: none; }
+    .project-highlights li {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.15rem 0 0.15rem 1rem;
+      position: relative;
+    }
+    .project-highlights li::before { content: '›'; position: absolute; left: 0; color: var(--gold); }
+
+    /* ── CAPSTONE ── */
+    #capstone { background: var(--bg); }
+    .capstone-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+    .capstone-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .capstone-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    .capstone-meta { display: flex; flex-direction: column; gap: 0.5rem; text-align: right; }
+    .capstone-meta span { font-size: 0.8rem; color: var(--muted); }
+    .capstone-meta strong { color: var(--gold); }
+    .capstone-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+    .tab-btn {
+      background: none; border: none; cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.8rem 1.4rem;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .capstone-section-title { font-weight: 500; font-size: 0.92rem; color: var(--text); margin-bottom: 0.7rem; }
+    .capstone-p { font-size: 0.9rem; color: var(--muted); line-height: 1.85; margin-bottom: 1.2rem; }
+    .req-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .req-table th {
+      text-align: left; padding: 0.6rem 1rem;
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .req-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--muted); }
+    .req-table td:first-child { color: var(--gold); font-weight: 500; font-size: 0.78rem; }
+    .pill-done { background: rgba(42,107,69,0.2); color: #5eca8b; font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 20px; }
+    .pill-progress { background: rgba(59,130,246,0.15); color: #60a5fa; font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 20px; }
+    .pill-complete { background: rgba(228,165,32,0.15); color: var(--gold); font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 20px; }
+    .sprint-row {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .sprint-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--green); flex-shrink: 0; margin-top: 0.4rem;
+    }
+    .sprint-period { font-size: 0.78rem; color: var(--gold); min-width: 100px; }
+    .sprint-title { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+    .sprint-detail { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .tech-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tech-chip {
+      font-size: 0.78rem; padding: 0.35rem 0.8rem;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 3px; color: var(--text);
+    }
+    .role-box {
+      background: var(--surface);
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px; padding: 1.2rem 1.5rem; margin-bottom: 1rem;
+    }
+    .role-title { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .role-desc { font-size: 0.88rem; color: var(--muted); }
+    .figma-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--gold); font-size: 0.88rem; text-decoration: none;
+      border: 1px solid var(--gold-dim); padding: 0.6rem 1.2rem; border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+    .figma-link:hover { background: rgba(228,165,32,0.08); }
+    .screen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+    .screen-item {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.8rem 1rem;
+      font-size: 0.82rem; color: var(--text);
+    }
+    .screen-role { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--surface); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-blurb {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+    .contact-item:hover { border-color: var(--gold-dim); }
+    .contact-icon { font-size: 1.1rem; width: 36px; text-align: center; }
+    .contact-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .contact-value { font-size: 0.9rem; color: var(--text); margin-top: 0.1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer p { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.5rem; }
+      #hero { padding: 0 1.5rem; }
+      .hero-grid, .about-grid, .resume-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .screen-grid { grid-template-columns: repeat(2, 1fr); }
+      .capstone-header { grid-template-columns: 1fr; }
+      .capstone-meta { text-align: left; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-name { font-size: 3.8rem; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#capstone">Capstone</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <span class="hero-tag">Computer Programming &amp; Analysis</span>
+      <h1 class="hero-name">ISRAEL<br><span>OSUN</span>KOYA</h1>
+      <p class="hero-title">Software Developer &amp; Problem Solver</p>
+      <p class="hero-desc">
+        Computer Programming student at George Brown College with a passion for building software across mobile, web, and full-stack environments — always looking to learn, create, and contribute.
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-number">3.7</div>
+        <div class="stat-label">Cumulative GPA<br><span style="color:var(--gold);font-size:0.75rem">Dean's List — Every Semester</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">College Projects Completed<br>Python · Java · C# · JS · SQL</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">7+</div>
+        <div class="stat-label">Programming Languages &amp; Frameworks<br>Swift · Kotlin · Python · Java · C# · JS · SQL</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bg-text">PORTFOLIO</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">01 — Personal Data</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid fade-up">
+      <div class="about-body">
+        <p>
+          My name is <strong>Israel Osunkoya</strong> — a 21-year-old International student in my final semester
+          of the <strong>Computer Programming and Analysis</strong> Advanced Diploma at George Brown College
+          in Toronto. As an international student, I've navigated and adapted to an entirely new environment
+          while juggling school, work, and my social life, which I consider one of my most defining achievements.
+        </p>
+        <p>
+          My interest in technology is broad — I'm drawn to everything from low-level algorithms
+          to product design, from mobile development to AI systems. I've built projects across multiple domains
+          using a variety of languages and frameworks, and I genuinely enjoy the challenge of picking up
+          something new and making it work.
+        </p>
+        <p>
+          Outside of code, I play chess, football, and volleyball, play the violin, and am actively pursuing
+          multilingualism — I'm already bilingual in English and Yoruba.
+        </p>
+      </div>
+      <div class="about-sidebar">
+        <div class="about-detail">
+          <span class="about-detail-label">Location</span>
+          <span class="about-detail-value">Toronto, ON</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label">Institution</span>
+          <span class="about-detail-value">George Brown College</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label">Program</span>
+          <span class="about-detail-value">Computer Programming &amp; Analysis</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label">Status</span>
+          <span class="about-detail-value">Final Semester</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label">GPA</span>
+          <span class="about-detail-value" style="color:var(--gold)">3.7 — Dean's List</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label">Languages</span>
+          <span class="about-detail-value">English, Yoruba</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label">Email</span>
+          <span class="about-detail-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0f667c7d6e6a6321607c7a616460766e4f686a607d686a6d7d607861216c6e">israel.osunkoya@georgebrown.ca</a></span>
+        </div>
+        <div class="interests">
+          <p class="interests-title">Interests &amp; Hobbies</p>
+          <div class="tag-row">
+            <span class="tag">♟ Chess</span>
+            <span class="tag">⚽ Football</span>
+            <span class="tag">🏐 Volleyball</span>
+            <span class="tag">🎻 Violin</span>
+            <span class="tag">🌍 Multilingualism</span>
+            <span class="tag">🤖 AI &amp; ML</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="section-inner fade-up">
+    <p class="section-label">02 — Career Philosophy</p>
+    <h2 class="section-title">Statement of Purpose</h2>
+    <blockquote class="philosophy-quote">
+      "We are the facilitators of our own creative evolution." - Bill Hicks
+    </blockquote>
+    <div class="philosophy-body">
+      <p>
+        Technology, to me, is more than writing code — it's the process of turning ideas into something real and useful. I'm drawn to software development because it sits at the crossroads of logic and creativity, where a well-thought-out solution can genuinely improve how people work, communicate, and live. Every project I take on is an opportunity to think deeply, build carefully, and deliver something that matters.
+      </p>
+      <p>
+        My approach is rooted in curiosity and adaptability. Throughout my academic journey, I've worked across multiple languages, paradigms, and domains — from algorithms and mobile development to full-stack web applications. I've genuinely enjoyed every challenge along the way. I believe great developers are lifelong learners, and I'm committed to growing both technically and professionally as I take my first steps into the industry.
+      </p>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner fade-up">
+    <p class="section-label">03 — Technical Profile</p>
+    <h2 class="section-title">Skills &amp; Technologies</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <p class="skill-group-title">Programming Languages</p>
+        <ul class="skill-list">
+          <li>Python</li><li>Java</li><li>C#</li><li>JavaScript</li><li>SQL</li><li>HTML</li><li>CSS</li><li>Kotlin</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Frameworks &amp; Libraries</p>
+        <ul class="skill-list">
+          <li>React</li><li>ASP.NET Core</li><li>Android SDK</li><li>Retrofit</li><li>Room DB</li><li>WorkManager</li><li>UIKit / SwiftUI</li><li>Core Data</li><li>Flutter</li><li>Socket.io</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Tools &amp; Platforms</p>
+        <ul class="skill-list">
+          <li>Git / GitHub</li><li>MySQL</li><li>MongoDB</li><li>Docker</li><li>Apache</li><li>Linux</li><li>Figma</li><li>Xcode</li><li>Swift</li><li>Stripe API</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Software Design</p>
+        <ul class="skill-list">
+          <li>OOP</li><li>MVC</li><li>MVVM</li><li>Repository Pattern</li><li>REST API</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">AI &amp; Algorithms</p>
+        <ul class="skill-list">
+          <li>Minimax Algorithm</li><li>Recursive Logic</li><li>Game State Trees</li><li>AI Opponent Design</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Data &amp; APIs</p>
+        <ul class="skill-list">
+          <li>Database Optimization</li><li>JSON Persistence</li><li>Google Maps SDK</li><li>Google Directions API</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-inner fade-up">
+    <p class="section-label">04 — Resume</p>
+    <h2 class="section-title">Education &amp; Experience</h2>
+    <div class="resume-grid">
+      <div>
+        <p class="resume-col-title">Education</p>
+        <div class="resume-entry">
+          <div class="entry-header">
+            <span class="entry-title">Computer Programming &amp; Analysis, Advanced Diploma</span>
+            <span class="entry-date">Sept 2023 – Present</span>
+          </div>
+          <p class="entry-sub">George Brown College · Toronto, ON</p>
+          <ul class="entry-bullets">
+            <li>GPA: 3.7 — Dean's List through all completed semesters</li>
+            <li>Relevant coursework: Data Structures &amp; Algorithms, Web Development, Full-Stack Development</li>
+            <li>Final semester — graduating class of 2026</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <p class="resume-col-title">Project Experience</p>
+        <div class="resume-entry">
+          <div class="entry-header">
+            <span class="entry-title">ParkSpot — Capstone Project</span>
+            <span class="entry-date">Sept 2025 – Apr 2026</span>
+          </div>
+          <p class="entry-sub">George Brown College · DevOps &amp; Software Developer</p>
+          <ul class="entry-bullets">
+            <li>Built native Android parking marketplace app in Kotlin (MVVM + Repository pattern)</li>
+            <li>Integrated Google Maps SDK, Stripe payment simulation, and WorkManager notifications</li>
+            <li>Led app architecture, coroutines, and Retrofit API integration</li>
+          </ul>
+        </div>
+        <div class="resume-entry">
+          <div class="entry-header">
+            <span class="entry-title">Full-Stack Project Management App</span>
+            <span class="entry-date">2024</span>
+          </div>
+          <p class="entry-sub">C# / ASP.NET Core</p>
+          <ul class="entry-bullets">
+            <li>Built real-time comment functionality and task tracking system</li>
+            <li>Optimized database via Entity Framework and full-system integration testing</li>
+          </ul>
+        </div>
+        <div class="resume-entry">
+          <div class="entry-header">
+            <span class="entry-title">Gomoku Game with AI Opponent</span>
+            <span class="entry-date">2024</span>
+          </div>
+          <p class="entry-sub">Java · Minimax Algorithm</p>
+          <ul class="entry-bullets">
+            <li>Designed and implemented an AI opponent using the Minimax algorithm with recursive game-state trees</li>
+            <li>Demonstrated strong algorithmic problem-solving and decision-making logic</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="resume-grid" style="margin-top:1rem">
+      <div>
+        <p class="resume-col-title">Highlights of Qualifications</p>
+        <div class="resume-entry">
+          <ul class="entry-bullets">
+            <li>Developed 10+ college projects using Python, JavaScript, Java, C#, HTML/CSS, and SQL — including games, web apps, and management systems</li>
+            <li>Collaborated on multiple team projects via Git version control and Agile-inspired workflows</li>
+            <li>Quickly learned and applied new frameworks (React, ASP.NET, Android/Kotlin) for academic projects</li>
+            <li>Bilingual (English &amp; Yoruba) — strong written and verbal communicator</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <p class="resume-col-title">Contact</p>
+        <div class="resume-entry">
+          <ul class="entry-bullets">
+            <li>📍 160 Kendal Ave, Toronto, ON M5R 1M3</li>
+            <li>📞 (437) 230-2254</li>
+            <li>✉️ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8ce5fffeede9e0a2e3fff9e2e7e3f5edccebe9e3feebe9eefee3fbe2a2efed">israel.osunkoya@georgebrown.ca</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="resume-download-bar">
+      <p>Full resume available upon request — or see all projects and credentials in the sections below.</p>
+      <a href="/cdn-cgi/l/email-protection#0d647e7f6c686123627e78636662746c4d6a68627f6a686f7f627a63236e6c" class="btn-outline">Request Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- COVER LETTER -->
+<section id="coverletter">
+  <div class="section-inner fade-up">
+    <p class="section-label">05 — Cover Letter</p>
+    <h2 class="section-title">Sample Cover Letter</h2>
+    <div class="cl-card">
+      <div class="cl-header">
+        <div class="cl-sender-name">Israel Osunkoya</div>
+        <div class="cl-sender-info">160 Kendal Ave, Toronto, ON M5R 1M3 · (437) 230-2254 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3f564c4d5e5a5311504c4a515450465e7f585a504d585a5d4d504851115c5e">israel.osunkoya@georgebrown.ca</a></div>
+        <div class="cl-date">March 26, 2025</div>
+        <div class="cl-recipient">
+          <strong>Olivia Munro</strong>
+          Human Resources Manager<br>
+          DataAnnotation · New York, NY 10001, USA
+        </div>
+      </div>
+      <div class="cl-body">
+        <p>Dear Ms. Munro,</p>
+        <p>
+          I'm excited to apply for the AI Trainer (Software Developer) position at DataAnnotation. As a Computer
+          Programming student at George Brown College, proficient in Python, Java, and JavaScript, I thrive on
+          solving complex coding problems — a skill directly aligned with training AI systems. My experience
+          developing AI projects, including a Gomoku game implementing the Minimax algorithm, has sharpened
+          my ability to analyze and optimize code performance.
+        </p>
+        <p>
+          Academically, I built a full-stack project management tool with C#/ASP.NET Core, optimizing databases
+          via Entity Framework and debugging full-system integrations. I also developed a Java-based Gomoku game
+          using the Minimax algorithm, refining my skills in decision-making algorithms — highly relevant to
+          diversifying AI training datasets. Beyond these, I've completed 10+ projects leveraging Python,
+          JavaScript, SQL, and web technologies (HTML/CSS), alongside Linux environments.
+        </p>
+        <p>
+          What excites me about this role is the opportunity to contribute to AI advancement while working
+          remotely — a flexibility I've honed through self-directed learning. I would welcome the chance to
+          discuss how my skills could contribute to your AI projects. You may reach me at (437) 230-2254 or
+          <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6e071d1c0f0b0240011d1b000501170f2e090b011c090b0c1c011900400d0f">israel.osunkoya@georgebrown.ca</a>.
+        </p>
+        <p>Thank you for your time and consideration. I look forward to your reply.</p>
+      </div>
+      <div class="cl-sign">
+        Sincerely,<br>
+        <strong style="color:var(--text)">Israel Osunkoya</strong>
+      </div>
+      <div class="cl-note">
+        📌 Note: This cover letter serves as a template format, it's contents can be changed for any software development or IT position.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="section-inner fade-up">
+    <p class="section-label">06 — Academic Credentials</p>
+    <h2 class="section-title">Certificates &amp; Awards</h2>
+    <div class="credential-card">
+      <div class="cred-icon">🎓</div>
+      <div>
+        <div class="cred-title">Computer Programming and Analysis — Advanced Diploma</div>
+        <div class="cred-sub">George Brown College · Toronto, ON · Expected 2026</div>
+        <div class="cred-badges">
+          <span class="badge">GPA 3.7</span>
+          <span class="badge">Advanced Diploma</span>
+          <span class="badge">3-Year Program</span>
+        </div>
+      </div>
+    </div>
+    <div class="credential-card">
+      <div class="cred-icon">🏅</div>
+      <div>
+        <div class="cred-title">Dean's List — Academic Excellence</div>
+        <div class="cred-sub">George Brown College · Awarded every completed semester (2023 – Present)</div>
+        <div class="cred-badges">
+          <span class="badge">All Semesters</span>
+          <span class="badge">Consistent Honour Roll</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner fade-up">
+    <p class="section-label">07 — Academic Work Experience</p>
+    <h2 class="section-title">Work Samples</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-number">01</div>
+        <div class="project-tag-row">
+          <span class="project-lang">Java</span>
+          <span class="project-lang">AI / Algorithms</span>
+        </div>
+        <div class="project-title">Gomoku Game with AI Opponent</div>
+        <a href="https://github.com/ISRAEL-dp24/Java-Projects" target="_blank" style="display:inline-block;margin-bottom:0.7rem;font-size:0.8rem;color:var(--gold);text-decoration:none;">⌥ GitHub Repo →</a>
+        <p class="project-desc">
+          A fully playable Gomoku (Five in a Row) board game implemented in Java, featuring an AI opponent
+          powered by the Minimax algorithm with recursive game-state tree traversal.
+        </p>
+        <ul class="project-highlights">
+          <li>Implemented Minimax algorithm with depth-limited search for competitive AI</li>
+          <li>Managed game-state persistence and board evaluation logic</li>
+          <li>Demonstrated strong algorithmic problem-solving and OOP principles</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">02</div>
+        <div class="project-tag-row">
+          <span class="project-lang">C#</span>
+          <span class="project-lang">ASP.NET Core</span>
+          <span class="project-lang">Full-Stack</span>
+        </div>
+        <div class="project-title">Full-Stack Project Management App</div>
+        <a href="https://github.com/ISRAEL-dp24/comp2139-Labs" target="_blank" style="display:inline-block;margin-bottom:0.7rem;font-size:0.8rem;color:var(--gold);text-decoration:none;">⌥ GitHub Repo →</a>
+        <p class="project-desc">
+          A full-stack web application for project and task management built with C# and ASP.NET Core,
+          featuring real-time comment functionality, task tracking, and database integration.
+        </p>
+        <ul class="project-highlights">
+          <li>Built MVC architecture with Entity Framework for database optimization</li>
+          <li>Implemented real-time comment system and task status tracking</li>
+          <li>Performed full-system integration testing and debugging</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">03</div>
+        <div class="project-tag-row">
+          <span class="project-lang">Python</span>
+          <span class="project-lang">JSON</span>
+        </div>
+        <div class="project-title">Python Combat Simulator</div>
+        <a href="https://github.com/ISRAEL-dp24/COMP2152_Project" target="_blank" style="display:inline-block;margin-bottom:0.7rem;font-size:0.8rem;color:var(--gold);text-decoration:none;">⌥ GitHub Repo →</a>
+        <p class="project-desc">
+          A text-based combat simulation game in Python with persistent game-state storage using JSON
+          serialization, demonstrating data handling, game logic design, and file I/O.
+        </p>
+        <ul class="project-highlights">
+          <li>Implemented JSON-based game-state persistence across sessions</li>
+          <li>Balanced game mechanics and debugged complex combat interactions</li>
+          <li>Applied OOP design patterns for character and battle logic</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">04</div>
+        <div class="project-tag-row">
+          <span class="project-lang">Swift</span>
+          <span class="project-lang">Xcode</span>
+          <span class="project-lang">iOS</span>
+          <span class="project-lang">Core Data</span>
+        </div>
+        <div class="project-title">Smart Task — iOS Student Task Tracker</div>
+        <a href="https://github.com/asanchezalzate13/Comp3097" target="_blank" style="display:inline-block;margin-bottom:0.7rem;font-size:0.8rem;color:var(--gold);text-decoration:none;">⌥ GitHub Repo →</a>
+        <p class="project-desc">
+          A native iOS application to help students manage academic deadlines — assignments, quizzes,
+          exams, and personal reminders — built in Swift with UIKit, Storyboards, and Core Data persistent storage.
+        </p>
+        <ul class="project-highlights">
+          <li>Color-coded task list: Red (overdue) · Yellow (due soon) · Green (complete)</li>
+          <li>Add / Edit / Delete tasks with title, due date picker, type, and optional description</li>
+          <li>Persistent local storage via Core Data — fully offline, no internet required</li>
+          <li>Multi-screen navigation with Storyboards, Segues, and UIKit components</li>
+          <li>Optimised for iPhone 14, portrait orientation, following iOS design guidelines</li>
+          <li><a href="https://www.figma.com/proto/VaGugoJQkdreJtwQfazYOF/Untitled?node-id=1-2180&p=f&t=FfooqBMM8A9H5jnu-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2272" target="_blank" style="color:var(--gold)">View Figma Prototype →</a></li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">05</div>
+        <div class="project-tag-row">
+          <span class="project-lang">React 19</span>
+          <span class="project-lang">Node.js</span>
+          <span class="project-lang">MongoDB</span>
+          <span class="project-lang">Docker</span>
+        </div>
+        <div class="project-title">Employee Management System</div>
+        <a href="https://github.com/ISRAEL-dp24/101499955_COMP3123_Assignment2" target="_blank" style="display:inline-block;margin-bottom:0.7rem;font-size:0.8rem;color:var(--gold);text-decoration:none;">⌥ GitHub Repo →</a>
+        <p class="project-desc">
+          A production-grade full-stack web application built for COMP3123, combining a React 19 SPA
+          frontend, a Node.js/Express REST API, and a MongoDB database — all containerised with Docker
+          Compose for one-command deployment.
+        </p>
+        <ul class="project-highlights">
+          <li>JWT authentication with Axios interceptors and protected React routes</li>
+          <li>Full CRUD employee records with profile picture uploads via Multer</li>
+          <li>Department &amp; position search with real-time filtering</li>
+          <li>Material UI v7 component library for a polished, accessible UI</li>
+          <li>Three-container Docker Compose stack: MongoDB · Express API · React/Nginx</li>
+          <li>Three-tier architecture with clean separation of concerns across all layers</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">06</div>
+        <div class="project-tag-row">
+          <span class="project-lang">Node.js</span>
+          <span class="project-lang">Socket.io</span>
+          <span class="project-lang">MongoDB Atlas</span>
+          <span class="project-lang">Express</span>
+        </div>
+        <div class="project-title">Real-Time Chat Application</div>
+        <p class="project-desc">
+          A full-stack real-time chat app built for COMP3133, using Socket.io WebSockets for instant
+          room-based messaging, MongoDB Atlas for message persistence, and a Node.js/Express backend —
+          no frontend framework needed.
+        </p>
+        <ul class="project-highlights">
+          <li>Persistent WebSocket connections via Socket.io — zero-latency messaging, no page reloads</li>
+          <li>Room-based chat with 5 predefined rooms, join/leave notifications &amp; live typing indicators</li>
+          <li>Full message history restored from MongoDB Atlas when a user joins a room</li>
+          <li>User auth via REST API + localStorage session persistence</li>
+          <li>HTTP and WebSocket servers on a single port — clean dual-channel architecture</li>
+          <li style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="https://github.com/ISRAEL-dp24/101499955_lab_test1_chat_app" target="_blank" style="color:var(--gold)">GitHub Repo →</a>
+            <a href="https://screenrec.com/share/R9PmALFEft" target="_blank" style="color:var(--gold)">Video Demo →</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">07</div>
+        <div class="project-tag-row">
+          <span class="project-lang">React 19</span>
+          <span class="project-lang">OpenWeatherMap API</span>
+          <span class="project-lang">Vercel</span>
+        </div>
+        <div class="project-title">Weather Dashboard App</div>
+        <p class="project-desc">
+          A React 19 single-page application that fetches and displays live weather data for any city
+          using the OpenWeatherMap API — deployed live on Vercel with secure environment variable
+          API key management.
+        </p>
+        <ul class="project-highlights">
+          <li>Auto-loads Toronto weather on startup via useEffect; search any city instantly</li>
+          <li>Displays temperature, feels-like, weather icon, and condition label</li>
+          <li>Graceful error handling for invalid cities and failed API responses</li>
+          <li>API key secured via .env and injected at build time — never in source code</li>
+          <li style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="https://github.com/ISRAEL-dp24/101499955_comp3123_labtest2" target="_blank" style="color:var(--gold)">GitHub Repo →</a>
+            <a href="https://101499955-comp3123-labtest2.vercel.app/" target="_blank" style="color:var(--gold)">Live Demo →</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="project-card" style="border-color:var(--gold-dim)">
+        <div class="project-number">★</div>
+        <div class="project-tag-row">
+          <span class="project-lang">Kotlin</span>
+          <span class="project-lang">Android</span>
+          <span class="project-lang">Capstone</span>
+        </div>
+        <div class="project-title">ParkSpot — Capstone Project ↓</div>
+        <a href="https://github.com/DanielQ-BP/COMP3078_Project" target="_blank" style="display:inline-block;margin-bottom:0.7rem;font-size:0.8rem;color:var(--gold);text-decoration:none;">⌥ GitHub Repo →</a>
+        <p class="project-desc">
+          Community-driven Android parking marketplace — "the Airbnb for parking." Full end-to-end
+          mobile application with maps, payments, reservations, and admin tools.
+        </p>
+        <ul class="project-highlights">
+          <li>Google Maps SDK, Stripe integration, MVVM architecture</li>
+          <li>Role: DevOps &amp; Software Developer</li>
+          <li>See full breakdown in the Capstone section below ↓</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAPSTONE -->
+<section id="capstone">
+  <div class="section-inner fade-up">
+    <p class="section-label">08 — Capstone Project</p>
+    <h2 class="section-title">ParkSpot</h2>
+
+    <div class="capstone-header">
+      <div>
+        <div class="capstone-name">PARKSPOT</div>
+        <div class="capstone-tagline">"The Airbnb for Parking" — Urban Parking Marketplace</div>
+        <div class="tag-row" style="margin-top:1rem">
+          <span class="badge">Native Android</span>
+          <span class="badge">Kotlin</span>
+          <span class="badge">MVVM</span>
+          <span class="badge">Google Maps SDK</span>
+          <span class="badge">Stripe</span>
+        </div>
+      </div>
+      <div class="capstone-meta">
+        <span>Course: <strong>COMP 3059 — Capstone I &amp; II</strong></span>
+        <span>Team: <strong>Group DIAS — Team 29</strong></span>
+        <span>Role: <strong>DevOps &amp; Software Developer</strong></span>
+        <span>Timeline: <strong>Sept 2025 – Apr 2026</strong></span>
+        <span>Status: <strong style="color:#5eca8b">✓ MVP Complete</strong></span>
+      </div>
+    </div>
+
+    <div class="capstone-tabs">
+      <button class="tab-btn active" onclick="switchTab('summary')">Summary</button>
+      <button class="tab-btn" onclick="switchTab('vision')">Vision &amp; Goals</button>
+      <button class="tab-btn" onclick="switchTab('requirements')">Requirements</button>
+      <button class="tab-btn" onclick="switchTab('plan')">Sprint Plan</button>
+      <button class="tab-btn" onclick="switchTab('design')">Design &amp; Arch.</button>
+      <button class="tab-btn" onclick="switchTab('wireframes')">Wireframes</button>
+      <button class="tab-btn" onclick="switchTab('statusreports')">Status Reports</button>
+      <button class="tab-btn" onclick="switchTab('implementation')">Implementation</button>
+    </div>
+
+    <!-- SUMMARY -->
+    <div id="tab-summary" class="tab-panel active">
+      <p class="capstone-p">
+        ParkSpot is a community-driven mobile platform designed to solve the widespread urban challenge of
+        parking scarcity. By acting as the "Airbnb for Parking," ParkSpot connects property owners who have
+        unused parking spaces with drivers who need short-term, reliable parking in real time.
+      </p>
+      <p class="capstone-section-title">Problem Statement</p>
+      <p class="capstone-p">
+        Urban areas across North America face a persistent parking crisis. Drivers spend an average of
+        17 minutes searching for parking per trip, contributing to roughly 30% of urban traffic congestion.
+        Meanwhile, thousands of private driveways and apartment lots sit unused for significant portions
+        of the day. ParkSpot bridges this gap with a peer-to-peer marketplace.
+      </p>
+      <p class="capstone-section-title">My Role</p>
+      <div class="role-box">
+        <div class="role-title">Israel Osunkoya — DevOps &amp; Software Developer</div>
+        <div class="role-desc">
+          Responsible for app architecture, Repository pattern implementation, Kotlin Coroutines
+          for async operations, Retrofit API integration, and overall code quality and structure.
+          Worked alongside Andres (Backend/PM), Sara (Frontend/UI), and Daniel (Database).
+        </div>
+      </div>
+      <p class="capstone-section-title">Core Features Delivered</p>
+      <p class="capstone-p">
+        User authentication · Parking spot listing &amp; search · Google Maps integration · Real-time route
+        drawing · Stripe payment simulation · Reservation management · WorkManager notifications ·
+        Overstay penalty logic · Admin dashboard · Light/Dark theme
+      </p>
+    </div>
+
+    <!-- VISION -->
+    <div id="tab-vision" class="tab-panel">
+      <p class="capstone-section-title">Vision Statement</p>
+      <blockquote class="philosophy-quote" style="font-size:1.2rem; margin-bottom:2rem">
+        "To become the most trusted peer-to-peer parking marketplace in urban communities — turning every
+        unused driveway into an opportunity and every parking search into a seamless, stress-free experience."
+      </blockquote>
+      <p class="capstone-section-title">Short-Term Goals (MVP — April 2026)</p>
+      <ul class="project-highlights" style="margin-bottom:1.5rem">
+        <li>Deliver a fully functional Android prototype with core parking marketplace features</li>
+        <li>Implement end-to-end booking flow: search → reserve → pay → navigate</li>
+        <li>Ensure secure user authentication and session management</li>
+        <li>Integrate Google Maps for real-time spot discovery and navigation</li>
+      </ul>
+      <p class="capstone-section-title">Long-Term Vision (Post-Capstone)</p>
+      <ul class="project-highlights">
+        <li>Full commercial launch with iOS support</li>
+        <li>Real-time GPS tracking of parking spot occupancy</li>
+        <li>Dynamic pricing based on demand and time of day</li>
+        <li>Expansion to multiple Canadian cities</li>
+        <li>Integration with municipal parking systems</li>
+      </ul>
+    </div>
+
+    <!-- REQUIREMENTS -->
+    <div id="tab-requirements" class="tab-panel">
+      <p class="capstone-section-title">High-Level Business Requirements</p>
+      <table class="req-table">
+        <thead>
+          <tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HLR-01</td><td>Users shall be able to register and log in with a unique email and password</td><td>High</td><td><span class="pill-done">Done</span></td></tr>
+          <tr><td>HLR-02</td><td>Space owners shall be able to create, edit, and delete parking listings</td><td>High</td><td><span class="pill-done">Done</span></td></tr>
+          <tr><td>HLR-03</td><td>Drivers shall be able to search listings by address, price, and availability</td><td>High</td><td><span class="pill-done">Done</span></td></tr>
+          <tr><td>HLR-04</td><td>Drivers shall be able to reserve a parking spot for a specific time window</td><td>High</td><td><span class="pill-complete">Complete</span></td></tr>
+          <tr><td>HLR-05</td><td>The system shall process payments securely via Stripe</td><td>High</td><td><span class="pill-complete">Complete</span></td></tr>
+          <tr><td>HLR-06</td><td>Drivers shall receive GPS navigation to their reserved spot</td><td>Medium</td><td><span class="pill-done">Done</span></td></tr>
+          <tr><td>HLR-07</td><td>Users shall receive notifications before reservation expiry</td><td>Medium</td><td><span class="pill-complete">Complete</span></td></tr>
+          <tr><td>HLR-08</td><td>The system shall apply overstay penalties after a 15-minute grace period</td><td>Medium</td><td><span class="pill-complete">Complete</span></td></tr>
+          <tr><td>HLR-09</td><td>All sensitive data shall be encrypted in storage and transit</td><td>High</td><td><span class="pill-done">Done</span></td></tr>
+          <tr><td>HLR-10</td><td>Admins shall have a dashboard to manage users, listings, and disputes</td><td>Low</td><td><span class="pill-complete">Complete</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SPRINT PLAN -->
+    <div id="tab-plan" class="tab-panel">
+      <p class="capstone-section-title">Sprint Timeline</p>
+      <div class="sprint-row">
+        <div class="sprint-dot"></div>
+        <div><div class="sprint-period">Sep–Oct 2025</div><div class="sprint-title">Sprint 1 — Project Foundation</div><div class="sprint-detail">Vision, team charter, product backlog, high-level requirements, Figma mockups</div></div>
+      </div>
+      <div class="sprint-row">
+        <div class="sprint-dot"></div>
+        <div><div class="sprint-period">Oct–Nov 2025</div><div class="sprint-title">Sprint 2 — Requirements &amp; Architecture</div><div class="sprint-detail">SRS document, technology requirements, learning plan, base UI screens, Room DB, auth flow</div></div>
+      </div>
+      <div class="sprint-row">
+        <div class="sprint-dot"></div>
+        <div><div class="sprint-period">Nov–Dec 2025</div><div class="sprint-title">Sprint 4 — Maps &amp; Listings</div><div class="sprint-detail">Google Maps integration, listing creation, search &amp; filter, Listing Details with route drawing</div></div>
+      </div>
+      <div class="sprint-row">
+        <div class="sprint-dot"></div>
+        <div><div class="sprint-period">Jan–Feb 2026</div><div class="sprint-title">Sprint 5 — Profile &amp; Navigation</div><div class="sprint-detail">Profile, theme settings, drawer navigation, My Listings, support page</div></div>
+      </div>
+      <div class="sprint-row">
+        <div class="sprint-dot"></div>
+        <div><div class="sprint-period">Feb–Mar 2026</div><div class="sprint-title">Sprint 6 — Reservations &amp; Payments</div><div class="sprint-detail">Reservation system, Stripe payment flow, booking confirmation, WorkManager notifications</div></div>
+      </div>
+      <div class="sprint-row">
+        <div class="sprint-dot" style="background:var(--gold)"></div>
+        <div><div class="sprint-period">Mar–Apr 2026</div><div class="sprint-title">Sprint 7 — Admin, Polish &amp; Delivery</div><div class="sprint-detail">Admin dashboard, overstay logic, backend connection, final testing &amp; polish</div></div>
+      </div>
+    </div>
+
+    <!-- DESIGN & ARCH -->
+    <div id="tab-design" class="tab-panel">
+      <p class="capstone-section-title">Architecture — MVVM + Repository Pattern</p>
+      <p class="capstone-p">
+        ParkSpot follows the MVVM (Model-View-ViewModel) architectural pattern combined with a Repository
+        pattern for data management. This ensures a clean separation of concerns and makes the app testable,
+        scalable, and maintainable.
+      </p>
+      <ul class="project-highlights" style="margin-bottom:1.5rem">
+        <li><strong style="color:var(--text)">View Layer</strong> — Activities and Fragments (XML layouts, Material Design components)</li>
+        <li><strong style="color:var(--text)">ViewModel Layer</strong> — Manages UI state and communicates with Repository</li>
+        <li><strong style="color:var(--text)">Repository Layer</strong> — Single source of truth; decides between local DB and remote API</li>
+        <li><strong style="color:var(--text)">Data Layer</strong> — Room DB (local) + Retrofit API Service (remote)</li>
+      </ul>
+      <p class="capstone-section-title">Technology Stack</p>
+      <div class="tech-chips" style="margin-bottom:1.5rem">
+        <span class="tech-chip">Kotlin</span>
+        <span class="tech-chip">Android SDK (API 26+)</span>
+        <span class="tech-chip">MVVM + Repository</span>
+        <span class="tech-chip">Room (SQLite)</span>
+        <span class="tech-chip">Jetpack DataStore</span>
+        <span class="tech-chip">Retrofit 2 + Gson</span>
+        <span class="tech-chip">Google Maps SDK</span>
+        <span class="tech-chip">Google Directions API</span>
+        <span class="tech-chip">Stripe API (Test Mode)</span>
+        <span class="tech-chip">Kotlin Coroutines</span>
+        <span class="tech-chip">WorkManager</span>
+        <span class="tech-chip">Figma</span>
+        <span class="tech-chip">Git / GitHub</span>
+      </div>
+    </div>
+
+    <!-- WIREFRAMES -->
+    <div id="tab-wireframes" class="tab-panel">
+      <p class="capstone-p">
+        The ParkSpot UI was designed in Figma prior to development. The mockups served as the visual
+        blueprint for all screens developed in the native Android application.
+      </p>
+      <a href="https://www.figma.com/proto/9uK5f5D3wRC4Bu8uVXaFTm/ParkSpot-Mockup?node-id=1-4402&p=f&t=5XeQrZD9LnlLRWvh-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A4402&show-proto-sidebar=1" target="_blank" class="figma-link">
+        🎨 View Interactive Figma Prototype →
+      </a>
+      <p class="capstone-section-title">Screen Inventory (16 Screens)</p>
+      <div class="screen-grid">
+        <div class="screen-item">Splash / Landing<div class="screen-role">All Users</div></div>
+        <div class="screen-item">Registration<div class="screen-role">All Users</div></div>
+        <div class="screen-item">Login<div class="screen-role">All Users</div></div>
+        <div class="screen-item">Home / Map<div class="screen-role">Driver</div></div>
+        <div class="screen-item">Listing Details<div class="screen-role">Driver</div></div>
+        <div class="screen-item">Create Listing<div class="screen-role">Owner</div></div>
+        <div class="screen-item">My Listings<div class="screen-role">Owner</div></div>
+        <div class="screen-item">Payment<div class="screen-role">Driver</div></div>
+        <div class="screen-item">Booking Confirmation<div class="screen-role">Driver</div></div>
+        <div class="screen-item">Reserved Listings<div class="screen-role">Driver</div></div>
+        <div class="screen-item">Profile<div class="screen-role">All Users</div></div>
+        <div class="screen-item">Notifications<div class="screen-role">All Users</div></div>
+        <div class="screen-item">Settings<div class="screen-role">All Users</div></div>
+        <div class="screen-item">Theme Toggle<div class="screen-role">All Users</div></div>
+        <div class="screen-item">About<div class="screen-role">All Users</div></div>
+        <div class="screen-item">Support<div class="screen-role">All Users</div></div>
+      </div>
+    </div>
+
+    <!-- STATUS REPORTS -->
+    <div id="tab-statusreports" class="tab-panel">
+      <p class="capstone-section-title">Fall 2025 — Sprint Summary</p>
+      <table class="req-table" style="margin-bottom:2rem">
+        <thead><tr><th>Period</th><th>Sprint</th><th>Accomplishments</th><th>Health</th></tr></thead>
+        <tbody>
+          <tr><td>Sep–Oct 2025</td><td>Sprint 1</td><td>Vision, team charter, product backlog, Figma mockups</td><td><span class="pill-done">🟢 Green</span></td></tr>
+          <tr><td>Oct–Nov 2025</td><td>Sprint 2 &amp; 3</td><td>SRS, tech requirements, base UI, Room DB, auth flow</td><td><span class="pill-done">🟢 Green</span></td></tr>
+          <tr><td>Nov–Dec 2025</td><td>Sprint 4</td><td>Google Maps, listing creation, search, route drawing</td><td><span class="pill-done">🟢 Green</span></td></tr>
+        </tbody>
+      </table>
+      <p class="capstone-section-title">Winter 2026 — Status Report 2 (Feb 7 – Mar 13, 2026)</p>
+      <p class="capstone-p" style="margin-bottom:0.5rem"><strong style="color:var(--text)">Overall Health: 🟢 Green</strong></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+        <div>
+          <p class="capstone-section-title">Accomplished</p>
+          <ul class="project-highlights">
+            <li>Reservation data model implemented (ReservationEntity, ReservationDao)</li>
+            <li>PaymentFragment built with Stripe simulation flow</li>
+            <li>Reserve button wired end-to-end: Details → Payment → Confirmation</li>
+            <li>ReservedListingsFragment loads real reservations from Room DB</li>
+            <li>Notification system implemented via WorkManager</li>
+          </ul>
+        </div>
+        <div>
+          <p class="capstone-section-title">Remaining</p>
+          <ul class="project-highlights">
+            <li>Admin dashboard UI and functionality</li>
+            <li>Overstay penalty automation</li>
+            <li>Backend API connection (Node.js / PostgreSQL)</li>
+            <li>Final QA and performance testing</li>
+            <li>APK submission preparation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPLEMENTATION -->
+    <div id="tab-implementation" class="tab-panel">
+      <p class="capstone-section-title">Offline-First Architecture</p>
+      <p class="capstone-p">
+        ParkSpot uses Room as its primary data source. All listings and reservations are stored locally first,
+        ensuring the app works without internet. The Retrofit API layer is built and ready but not yet
+        connected to a live backend — when connected, the Repository will sync local data with the remote server.
+      </p>
+      <p class="capstone-section-title">Key Technical Implementations</p>
+      <ul class="project-highlights" style="margin-bottom:1.5rem">
+        <li><strong style="color:var(--text)">Google Maps Integration</strong> — Home screen hosts SupportMapFragment with geocoded listing markers; Listing Details draws Polyline routes via Google Directions API</li>
+        <li><strong style="color:var(--text)">Payment Simulation</strong> — PaymentFragment collects card details and simulates Stripe transaction using Test Mode; creates ReservationEntity on success</li>
+        <li><strong style="color:var(--text)">Authentication Flow</strong> — Credentials stored in MockUserDB (SharedPreferences); session token saved to Jetpack DataStore; auto-redirect on app launch</li>
+        <li><strong style="color:var(--text)">Notification System</strong> — WorkManager schedules alerts 10 minutes before reservation expiry; owners notified on new booking</li>
+      </ul>
+      <p class="capstone-section-title">All 18 Features — Delivery Status</p>
+      <table class="req-table">
+        <thead><tr><th>Feature</th><th>Technology</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>User Registration &amp; Login</td><td>SharedPreferences + DataStore</td><td><span class="pill-done">Complete</span></td></tr>
+          <tr><td>Google Map with listing markers</td><td>Google Maps SDK + Geocoder</td><td><span class="pill-done">Complete</span></td></tr>
+          <tr><td>Listing creation with geocoding</td><td>Room DB + MapUtils</td><td><span class="pill-done">Complete</span></td></tr>
+          <tr><td>Search &amp; filter listings</td><td>Room DAO query + Repository</td><td><span class="pill-done">Complete</span></td></tr>
+          <tr><td>Route drawing to parking spot</td><td>Google Directions API + Polyline</td><td><span class="pill-done">Complete</span></td></tr>
+          <tr><td>Turn-by-turn navigation</td><td>Google Maps intent launch</td><td><span class="pill-done">Complete</span></td></tr>
+          <tr><td>Payment processing (Stripe)</td><td>Stripe Test Mode integration</td><td><span class="pill-progress">In Progress</span></td></tr>
+          <tr><td>Reservation data model &amp; storage</td><td>ReservationEntity + DAO</td><td><span class="pill-done">Complete</span></td></tr>
+          <tr><td>Notification system</td><td>WorkManager scheduled alerts</td><td><span class="pill-progress">In Progress</span></td></tr>
+          <tr><td>Admin dashboard</td><td>Admin-role UI with analytics</td><td><span class="pill-progress">In Progress</span></td></tr>
+          <tr><td>Light / Dark mode theme</td><td>AppCompatDelegate + SharedPreferences</td><td><span class="pill-done">Complete</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner fade-up">
+    <p class="section-label">09 — Get In Touch</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-blurb">
+          Open to internship opportunities, entry-level roles, and conversations about software development.
+        </p>
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:1.2rem;line-height:1.8">
+          Whether you're a recruiter, a fellow developer, or someone looking to collaborate —
+          I'd love to connect. The best way to reach me is via email.
+        </p>
+      </div>
+      <div class="contact-items">
+        <a href="/cdn-cgi/l/email-protection#4c253f3e2d292062233f39222723352d0c2b29233e2b292e3e233b22622f2d" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value"><span class="__cf_email__" data-cfemail="563f252437333a78392523383d392f37163133392431333424392138783537">israel.osunkoya@georgebrown.ca</span></div>
+          </div>
+        </a>
+        <a href="tel:4372302254" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">(437) 230-2254</div>
+          </div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>            <div class="contact-label">Location</div>
+            <div class="contact-value">Toronto, ON, Canada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Israel Osunkoya — Computer Programming &amp; Analysis, George Brown College</p>
+
+</footer>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+</body>
+</html>
